@@ -361,6 +361,7 @@ Java_com_llmhub_llmhub_videogen_SdCppNative_nativeGenerate(JNIEnv* env,
 
     sd_vid_gen_params_t params;
     sd_vid_gen_params_init(&params);
+    params.image_preprocess.rules = "target=init,mode=fit-pad";
     params.prompt                                = prompt_s.c_str();
     params.negative_prompt                       = negative_s.c_str();
     params.width                                 = width;
