@@ -117,10 +117,13 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
                     ) {
-                        val videoViewModel = remember {
-                            ViewModelProvider(this@MainActivity)[com.llmhub.llmhub.viewmodels.VideoGeneratorViewModel::class.java]
-                        }
-                        VideoStudioScreen(videoViewModel)
+                        val navController = rememberNavController()
+                                    LlmHubNavigation(
+                                        navController = navController,
+                                        chatViewModelFactory = chatViewModelFactory,
+                                        themeViewModel = themeViewModel,
+                                        startDestination = com.llmhub.llmhub.navigation.Screen.VideoGenerator.route
+                                    )
                     }
                     if (crashNoticeVisible) {
                         AlertDialog(
