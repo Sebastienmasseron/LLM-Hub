@@ -25,8 +25,14 @@ jobs:
       - name: Install Android components
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
-          sdkmanager --licenses
-          sdkmanager --install "platforms;android-37" "ndk;29.0.13113456" "cmake;3.31.6"
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager introuvable"
+            exit 1
+          fi
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" --install "platforms;android-37" "ndk;29.0.13113456" "cmake;3.31.6"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
